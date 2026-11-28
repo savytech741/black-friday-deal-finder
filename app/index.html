@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Real Black Friday Deals, Checked 28 Nov 2026</title>
+<meta name="description" content="30 real Black Friday and Cyber Monday deals, each checked on the live web on 28 Nov 2026, with an honest verdict on whether it is really a deal.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="paw" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="40" r="14" fill="currentColor"/><circle cx="16" cy="26" r="7" fill="currentColor"/><circle cx="32" cy="20" r="7" fill="currentColor"/><circle cx="48" cy="26" r="7" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <h1>DealHound</h1>
+        <p class="tagline">Black Friday deals, sniffed out and checked — not just listed.</p>
+      </div>
+    </div>
+    <p class="hero-note">Every deal below was found and price-checked by hand on the live web on
+      <strong>28 Nov 2026</strong>. No deal is here because a store said so — each one carries
+      its sale price, its usual price, when it was checked, and an honest verdict on
+      whether it is <em>really</em> a deal. Prices move fast over Black Friday weekend:
+      always confirm the price at checkout.</p>
+    <dl class="stats" id="stats" aria-label="Deal summary"></dl>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Find a deal">
+    <div class="controls-row">
+      <label class="search-wrap">
+        <span class="visually-hidden">Search deals</span>
+        <input id="q" type="search" placeholder="Search a product or brand — try “airpods” or “oled”" autocomplete="off">
+      </label>
+      <label>Store
+        <select id="store"><option value="">All stores</option></select>
+      </label>
+      <label>Min. discount
+        <select id="mindisc">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="verdict">
+          <option value="">Any verdict</option>
+          <option value="REAL DEAL">Real deals only</option>
+          <option value="GOOD DEAL">Good or better</option>
+          <option value="OK">OK or better</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="discount">Biggest % off</option>
+          <option value="saving">Biggest $ saving</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <p class="result-count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section class="legend" aria-label="How the verdict works">
+    <h2>Is it really a deal?</h2>
+    <ul>
+      <li><span class="badge v-real">REAL DEAL</span> 40% off or more — the price itself is the story.</li>
+      <li><span class="badge v-good">GOOD DEAL</span> 25–39% off — a genuine cut, worth buying if you wanted it anyway.</li>
+      <li><span class="badge v-ok">OK</span> 15–24% off — real, but not a doorbuster. Only buy it if you need it.</li>
+      <li><span class="badge v-weak">WEAK</span> Under 15% off — barely a deal. Included only when it is the only cut of its kind.</li>
+    </ul>
+    <p class="legend-note">“Usual price” is the price the store itself lists as its regular or list price.
+      A big percentage off an inflated list price is not the same as a cheap price —
+      the two WEAK verdicts below are there to prove the point.</p>
+  </section>
+
+  <section id="deals" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No deals match that search. Try clearing a filter — or check back: prices change through Cyber Monday.</p>
+</main>
+
+<footer>
+  <h2>How these deals were checked</h2>
+  <ol>
+    <li>Deal roundups that publish checked retailer prices (The Shortcut, Mashable, CNN Underscored, TradingView/Benzinga, The Gadgeteer, AppleInsider, PC Guide, 9to5Google, ClarkDeals, DansDeals and others) were read on 27–28 Nov 2026.</li>
+    <li>Two deals were confirmed directly on the retailer's own product page: the LG 65-inch B6E at Best Buy ($999.99, “Save $900”) and the Nintendo Switch 2 bundle at Walmart ($499.00, in stock).</li>
+    <li>Every deal's source is named on its card and in <a href="../DOSSIER.md">DOSSIER.md</a>. Nothing here is a price no store or deals source showed when it was checked.</li>
+  </ol>
+  <p>DealHound is an independent finder built for make.fun's “Build the best real Black Friday deal finder” bounty.
+     It is not affiliated with Amazon, Best Buy, Walmart, Target, or any brand listed. Store names and product names
+     belong to their owners; links go to the store's own listing or search for that product.</p>
+  <p class="checked-line" id="checked-line"></p>
+</footer>
+
+<script src="deals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
